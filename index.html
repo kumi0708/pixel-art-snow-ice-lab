@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel Art Snow &amp; Ice Lab</title>
+    <meta name="description" content="Baked, stage-switched pixel-art snow and ice: four ground stages, snow caps on sprites, winter light, a pond that freezes from the shore and three layers of snowfall. Pure JavaScript, no build step." />
+    <meta property="og:title" content="Pixel Art Snow & Ice Lab" />
+    <meta property="og:description" content="Bake once, switch per frame: pixel-art snow and ice in your browser." />
+    <meta property="og:image" content="docs/images/hero_summer_winter.png" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <h1><span class="flake">❄</span> Pixel Art Snow &amp; Ice Lab</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+      <nav>
+        <button id="lang" class="ghost"></button>
+        <a class="ghost" href="https://github.com/kumi0708/pixel-art-snow-ice-lab#readme" data-i18n="source"></a>
+      </nav>
+    </header>
+
+    <main class="lab">
+      <section class="stage">
+        <div id="screen-wrap" class="screen-wrap">
+          <canvas id="screen" width="320" height="180"></canvas>
+          <span id="manual-badge" class="badge" data-i18n="manualBadge" hidden></span>
+        </div>
+        <div class="transport">
+          <button id="play" class="primary"></button>
+          <span id="clock" class="mono"></span>
+          <span class="group">
+            <span data-i18n="speed"></span>
+            <button class="chip small" data-speed="0.5">0.5×</button>
+            <button class="chip small on" data-speed="1">1×</button>
+            <button class="chip small" data-speed="2">2×</button>
+          </span>
+          <label class="toggle"><input type="checkbox" id="loop" checked /> <span data-i18n="loop"></span></label>
+          <label class="toggle"><input type="checkbox" id="flakes" checked /> <span data-i18n="snowfall"></span></label>
+          <span id="frame-ms" class="mono dim"></span>
+        </div>
+        <canvas id="timeline" class="timeline"></canvas>
+      </section>
+
+      <aside class="panel">
+        <section class="card">
+          <h2 data-i18n="viewTitle"></h2>
+          <div id="views" class="chips"></div>
+          <p id="view-help" class="help"></p>
+          <div id="legend" class="legend"></div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="manualTitle"></h2>
+          <p class="help" data-i18n="manualHint"></p>
+          <div class="sliders">
+            <label><span id="lbl-ground"></span><input id="m-ground" type="range" min="0" max="4" step="1" value="0" /><output id="v-ground"></output></label>
+            <label><span id="lbl-caps"></span><input id="m-caps" type="range" min="0" max="3" step="1" value="0" /><output id="v-caps"></output></label>
+            <label><span id="lbl-winter"></span><input id="m-winter" type="range" min="0" max="1" step="0.01" value="0" /><output id="v-winter"></output></label>
+            <label><span id="lbl-freeze"></span><input id="m-freeze" type="range" min="0" max="1" step="0.01" value="0" /><output id="v-freeze"></output></label>
+            <label><span id="lbl-iceSnow"></span><input id="m-iceSnow" type="range" min="0" max="3" step="1" value="0" /><output id="v-iceSnow"></output></label>
+          </div>
+          <button id="follow" class="ghost" data-i18n="follow"></button>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="bakeTitle"></h2>
+          <p class="help" data-i18n="bakeDesc"></p>
+          <p id="bake-seed" class="mono"></p>
+          <p id="bake-ms" class="mono dim"></p>
+          <button id="rebake" class="primary" data-i18n="rebake"></button>
+          <h3 data-i18n="statsTitle"></h3>
+          <ul id="stats" class="stats"></ul>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="checkTitle"></h2>
+          <ul id="checks" class="checks"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <section class="gallery-wrap">
+      <h2 data-i18n="galleryTitle"></h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <footer>
+      <p data-i18n="credit"></p>
+      <p>
+        <a href="https://www.spritecook.ai/blog/2d-pixel-art-snow-and-ice" data-i18n="articleLink"></a> ·
+        <a href="https://github.com/kumi0708/pixel-art-snow-ice-lab">GitHub</a> · MIT License
+      </p>
+    </footer>
+
+    <script type="module" src="src/web/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pixel-art-snow-ice-lab",
+  "version": "1.0.0",
+  "description": "Baked, stage-switched pixel-art snow and ice: ground snow in four stages, snow caps on sprites, winter light, a pond that freezes from the shore, and three-layer snowfall. Pure JavaScript, no build step.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "serve": "node tools/serve.js 8080",
+    "test": "node test/checklist.test.js",
+    "figures": "node tools/render-figures.js"
+  }
+}
