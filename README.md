@@ -380,4 +380,4 @@ npm run figures
 
 - 技法：SpriteCook ブログ「[2D Pixel Art Snow and Ice](https://www.spritecook.ai/blog/2d-pixel-art-snow-and-ice)」。本リポジトリはその解説をもとにした独自実装で、記事のコードは使用していません。
 - 絵・コード・図：すべてこのリポジトリで手続き生成。
-- ライセンス：[MIT](LICENSE)
+- ライセンス：[MIT](LICENSE)（日本語の参考訳：[LICENSE.ja.md](LICENSE.ja.md)）
